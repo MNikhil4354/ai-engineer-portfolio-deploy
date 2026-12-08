@@ -14,6 +14,10 @@ import {
 
 import "./Chatbot.css";
 
+// Production FastAPI backend
+const API_URL =
+  "https://ai-engineer-portfolio-deploy.onrender.com/chat";
+
 function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
@@ -22,7 +26,7 @@ function Chatbot() {
   const [messages, setMessages] = useState([
     {
       role: "assistant",
-      text: "Hi! I'm Nikhil's AI assistant, How can I help you!.",
+      text: "Hi! I'm Nikhil's AI assistant. How can I help you?",
     },
   ]);
 
@@ -53,22 +57,22 @@ function Chatbot() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(
-        "http://192.168.1.27:8000/chat",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            message: userMessage,
-          }),
-        }
-      );
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: userMessage,
+        }),
+      });
 
       if (!response.ok) {
+        const errorData = await response.json().catch(() => null);
+
         throw new Error(
-          "Unable to get a response from the server."
+          errorData?.detail ||
+            `Server error: ${response.status}`
         );
       }
 
@@ -78,11 +82,9 @@ function Chatbot() {
         ...previous,
         {
           role: "assistant",
-          text: data.answer || "I couldn't generate a response.",
-        },
-        {
-          role: "assistant",
-          text: "Let me know if you have any other questions!",
+          text:
+            data.answer ||
+            "I couldn't generate a response.",
         },
       ]);
     } catch (error) {
@@ -92,7 +94,8 @@ function Chatbot() {
         ...previous,
         {
           role: "assistant",
-          text: "Sorry, I'm unable to connect to the AI server. Please try again.",
+          text:
+            "Sorry, I'm unable to connect to the AI server right now. Please try again in a moment.",
         },
       ]);
     } finally {
