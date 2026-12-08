@@ -14,9 +14,9 @@ import {
 
 import "./Chatbot.css";
 
-// Production FastAPI backend
+// Production FastAPI backend - Google Cloud Run
 const API_URL =
-  "https://ai-engineer-portfolio-deploy.onrender.com/chat";
+  "https://ai-portfolio-backend-907952266789.asia-south1.run.app/chat";
 
 function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
