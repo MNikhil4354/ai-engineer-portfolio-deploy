@@ -15,7 +15,7 @@ load_dotenv()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 if not GEMINI_API_KEY:
-    raise ValueError("GEMINI_API_KEY is missing from the .env file")
+    raise ValueError("GEMINI_API_KEY is missing from environment variables")
 
 # Initialize Gemini
 client = genai.Client(api_key=GEMINI_API_KEY)
@@ -27,13 +27,14 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Allow React frontend to connect
+# Allow local development and deployed Vercel frontend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-    "http://localhost:5173",
-    "http://192.168.1.27:5173"
-],
+        "http://localhost:5173",
+        "http://192.168.1.27:5173",
+        "https://ai-engineer-portfolio-deploy.vercel.app"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
