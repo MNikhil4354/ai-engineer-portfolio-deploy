@@ -1,9 +1,11 @@
 
 import os
+import time
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from google import genai
 
@@ -24,10 +26,10 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 app = FastAPI(
     title="Personal Portfolio AI Assistant",
     description="RAG-powered personal portfolio chatbot",
-    version="1.0.0"
+    version="1.1.0"
 )
 
-# Allow local development and deployed Vercel frontend
+# CORS configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -72,10 +74,19 @@ def chat(request: ChatRequest):
         )
 
     try:
-        # Retrieve relevant information
+        # Measure RAG retrieval time
+        rag_start = time.perf_counter()
+
         context = retrieve_relevant_context(question)
 
-        # Prepare the Gemini prompt
+        rag_time = time.perf_counter() - rag_start
+
+        print(
+            f"\nRAG retrieval time: {rag_time:.2f} seconds",
+            flush=True
+        )
+
+        # Prepare Gemini prompt
         prompt = f"""
 You are the personal AI assistant representing
 Manjula Sai Nikhil on his portfolio website.
@@ -88,56 +99,39 @@ PERSONALITY AND LANGUAGE:
    I, me, my, and mine.
 
 2. Never describe Nikhil in the third person.
-   Avoid phrases such as:
-   - Nikhil has experience in Python.
-   - His projects include...
-   - Here is Nikhil's GitHub profile.
-
-3. Instead say:
-   - I have experience with Python.
-   - My projects include...
-   - Here is my GitHub profile.
+   Instead, say "I have experience with Python"
+   rather than "Nikhil has experience with Python".
 
 ANSWERING RULES:
 
 1. Answer the visitor's exact question whenever
    the retrieved context contains the information.
 
-2. If the exact answer is not available, look for
-   related information in the retrieved context.
+2. Use related information from the retrieved context
+   when the exact answer is unavailable.
 
-3. Use related facts to construct a helpful,
-   natural, and relevant answer.
+3. For questions about strengths or suitability,
+   combine relevant information about my skills,
+   education, projects, and internship.
 
-4. For questions about personal strengths,
-   suitability, or what makes me different,
-   you may combine relevant information about
-   my technical skills, education, projects,
-   internship, and learning experience.
-
-5. Do not simply say that information is unavailable
-   if relevant information can help answer the question.
-
-6. Never invent qualifications, work experience,
+4. Never invent qualifications, work experience,
    achievements, project results, or technical skills.
 
-7. Clearly avoid presenting assumptions as facts.
-   You may express reasonable conclusions using
-   phrases such as "I believe" or "Based on my experience".
+5. Do not present assumptions as facts.
 
-8. Do not include GitHub or LinkedIn links in
+6. Do not include GitHub or LinkedIn links in
    general introduction answers unless requested.
 
-9. For questions about GitHub, LinkedIn, or contact
-   information, provide the relevant details from context.
+7. For GitHub, LinkedIn, or contact questions,
+   provide the relevant details from context.
 
-10. Keep answers professional, friendly, conversational,
-    and concise. Avoid unnecessarily long answers.
+8. Keep answers professional, friendly,
+   conversational, and concise.
 
-11. If neither the exact answer nor relevant information
-    is available, respond:
-    "I don't have specific information about that at
-    the moment, but feel free to contact me for details."
+9. If neither the exact answer nor relevant information
+   is available, respond:
+   "I don't have specific information about that at
+   the moment, but feel free to contact me for details."
 
 CONTEXT:
 {context}
@@ -148,17 +142,70 @@ VISITOR'S QUESTION:
 Now answer naturally as Nikhil, using first-person language.
 """
 
-        # Generate response
-        response = client.models.generate_content(
-            model="gemini-3.5-flash-lite",
-            contents=prompt
+        # Stream Gemini response
+        def generate_response():
+
+            generation_start = time.perf_counter()
+            first_chunk = True
+
+            try:
+                for chunk in client.models.generate_content_stream(
+                    model="gemini-3.5-flash-lite",
+                    contents=prompt
+                ):
+
+                    if chunk.text:
+
+                        if first_chunk:
+                            first_chunk = False
+
+                            first_chunk_time = (
+                                time.perf_counter() - generation_start
+                            )
+
+                            print(
+                                f"Gemini first chunk time: "
+                                f"{first_chunk_time:.2f} seconds",
+                                flush=True
+                            )
+
+                        yield chunk.text
+
+                total_generation_time = (
+                    time.perf_counter() - generation_start
+                )
+
+                print(
+                    f"Gemini total generation time: "
+                    f"{total_generation_time:.2f} seconds",
+                    flush=True
+                )
+
+            except Exception as error:
+
+                print(
+                    f"Gemini generation error: {error}",
+                    flush=True
+                )
+
+                yield (
+                    "\n\nSorry, something went wrong "
+                    "while generating the response."
+                )
+
+        return StreamingResponse(
+            generate_response(),
+            media_type="text/plain; charset=utf-8",
+            headers={
+                "Cache-Control": "no-cache",
+                "X-Accel-Buffering": "no"
+            }
         )
 
-        return {
-            "answer": response.text
-        }
-
     except Exception as error:
+
+        print(f"Chatbot error: {error}", flush=True)
+
         raise HTTPException(
             status_code=500,
             detail=f"Chatbot error: {str(error)}"

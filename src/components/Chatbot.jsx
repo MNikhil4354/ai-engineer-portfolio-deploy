@@ -14,9 +14,8 @@ import {
 
 import "./Chatbot.css";
 
-// Production FastAPI backend - Google Cloud Run
 const API_URL =
-  "https://ai-portfolio-backend-907952266789.asia-south1.run.app/chat";
+     "https://ai-portfolio-backend-907952266789.asia-south1.run.app/chat";
 
 function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -51,6 +50,10 @@ function Chatbot() {
         role: "user",
         text: userMessage,
       },
+      {
+        role: "assistant",
+        text: "",
+      },
     ]);
 
     setMessage("");
@@ -68,36 +71,86 @@ function Chatbot() {
       });
 
       if (!response.ok) {
-        const errorData = await response.json().catch(() => null);
-
+        const errorText = await response.text();
         throw new Error(
-          errorData?.detail ||
-            `Server error: ${response.status}`
+          errorText || `Server error: ${response.status}`
         );
       }
 
-      const data = await response.json();
+      if (!response.body) {
+        throw new Error("Streaming response is not supported.");
+      }
 
-      setMessages((previous) => [
-        ...previous,
-        {
-          role: "assistant",
-          text:
-            data.answer ||
-            "I couldn't generate a response.",
-        },
-      ]);
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+
+      let assistantAnswer = "";
+
+      while (true) {
+        const { value, done } = await reader.read();
+
+        if (done) break;
+
+        const chunk = decoder.decode(value, {
+          stream: true,
+        });
+
+        assistantAnswer += chunk;
+
+        setMessages((previous) => {
+          const updated = [...previous];
+          const lastMessage = updated[updated.length - 1];
+
+          if (lastMessage?.role === "assistant") {
+            updated[updated.length - 1] = {
+              ...lastMessage,
+              text: assistantAnswer,
+            };
+          }
+
+          return updated;
+        });
+      }
+
+      const remainingText = decoder.decode();
+
+      if (remainingText) {
+        assistantAnswer += remainingText;
+
+        setMessages((previous) => {
+          const updated = [...previous];
+          const lastMessage = updated[updated.length - 1];
+
+          if (lastMessage?.role === "assistant") {
+            updated[updated.length - 1] = {
+              ...lastMessage,
+              text: assistantAnswer,
+            };
+          }
+
+          return updated;
+        });
+      }
+
+      if (!assistantAnswer.trim()) {
+        throw new Error("The AI returned an empty response.");
+      }
+
     } catch (error) {
       console.error("Chatbot error:", error);
 
-      setMessages((previous) => [
-        ...previous,
-        {
+      setMessages((previous) => {
+        const updated = [...previous];
+
+        updated[updated.length - 1] = {
           role: "assistant",
           text:
             "Sorry, I'm unable to connect to the AI server right now. Please try again in a moment.",
-        },
-      ]);
+        };
+
+        return updated;
+      });
+
     } finally {
       setIsLoading(false);
     }
@@ -165,7 +218,7 @@ function Chatbot() {
                 </div>
               ))}
 
-              {isLoading && (
+              {isLoading && messages[messages.length - 1]?.text === "" && (
                 <div className="chat-message assistant">
                   <div className="chat-message-icon">
                     <Bot size={17} />
