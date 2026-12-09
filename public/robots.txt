@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ai-engineer-portfolio-deploy.vercel.app/sitemap.xml
