@@ -39,7 +39,6 @@ function Hero() {
             applications that solve practical problems.
           </p>
 
-          {/* Action buttons */}
           <div className="hero-buttons">
             <a href="#projects" className="primary-button">
               Explore My Work
@@ -52,7 +51,6 @@ function Hero() {
             </a>
           </div>
 
-          {/* Social links */}
           <div className="hero-socials">
             <a
               href="https://github.com/MNikhil4354"
@@ -64,7 +62,7 @@ function Hero() {
             </a>
 
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/sai-nikhil-43811537a/"
               target="_blank"
               rel="noreferrer"
             >
@@ -85,11 +83,8 @@ function Hero() {
 
           <div className="profile-frame">
             <img
-              src="/profile.jpg"
-              alt="Manjula Sai Nikhil"
-              onError={(event) => {
-                event.currentTarget.style.display = "none";
-              }}
+              src="/sai-nikhil-profile.jpeg"
+              alt="Sai Nikhil - AI Engineer"
             />
 
             <div className="profile-placeholder">
