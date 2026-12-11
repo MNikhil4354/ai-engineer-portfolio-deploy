@@ -9,7 +9,7 @@ function Intro() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowIntro(false);
-    }, 5900);
+    }, 2200);
 
     return () => clearTimeout(timer);
   }, []);
@@ -21,9 +21,16 @@ function Intro() {
           className="intro-screen"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
+          transition={{ duration: 0.6, ease: "easeInOut" }}
         >
-          <LaserFlow />
+          <LaserFlow color="#e2c799" />
+          <button
+            type="button"
+            className="intro-skip"
+            onClick={() => setShowIntro(false)}
+          >
+            Skip
+          </button>
         </motion.div>
       )}
     </AnimatePresence>

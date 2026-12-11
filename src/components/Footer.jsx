@@ -36,7 +36,7 @@ function Footer() {
               GitHub <ArrowUpRight size={15} />
             </a>
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/sai-nikhil-43811537a/"
               target="_blank"
               rel="noreferrer"
             >

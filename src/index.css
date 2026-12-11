@@ -1,24 +1,24 @@
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
 @import "tailwindcss";
 
 /* GLOBAL DESIGN SYSTEM */
 
 :root {
-  font-family: "Inter", sans-serif;
-  color: #e8eef2;
-  background: #080f15;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #f4f4f5;
+  background: #060b16;
 
-  --bg-primary: #080f15;
-  --bg-secondary: #101820;
-  --bg-card: rgba(22, 58, 80, 0.28);
+  --bg-primary: #060b16;
+  --bg-secondary: #0a1224;
+  --bg-card: rgba(226, 199, 153, 0.05);
 
-  --ocean-blue: #163a50;
-  --steel-blue: #397d9b;
-  --silver: #a7b5be;
-  --text-primary: #e8eef2;
-  --text-secondary: #a7b5be;
-  --border-color: rgba(167, 181, 190, 0.18);
+  --ocean-blue: #bfa06a;
+  --steel-blue: #e2c799;
+  --silver: #a1a1aa;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --border-color: rgba(226, 199, 153, 0.22);
 }
 
 * {
@@ -50,8 +50,8 @@ body {
 }
 
 ::selection {
-  background: #397d9b;
-  color: #ffffff;
+  background: #e2c799;
+  color: #060b16;
 }
 
 /* SCROLLBAR */
@@ -61,16 +61,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #080f15;
+  background: #060b16;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#163a50, #397d9b);
+  background: linear-gradient(#bfa06a, #f5e6cc);
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #5b9dbb;
+  background: #f5e6cc;
 }
 
 /* GENERAL ELEMENTS */

@@ -18,6 +18,9 @@ const projects = [
     ],
     github: "https://github.com/MNikhil4354/Stroke-risk-prediction-",
     visual: "stroke",
+    image: "/projects/stroke-risk.jpg",
+    imageAlt: "Stroke Risk Prediction clinical ML dashboard showing 18.4% risk gauge, 0.83 ROC-AUC curve, and SHAP feature importance",
+    previewLabel: "CLINICAL ML · ROC-AUC 0.83",
     alignment: "left",
   },
   {
@@ -36,6 +39,9 @@ const projects = [
     ],
     github: "https://github.com/MNikhil4354",
     visual: "portfolio",
+    image: "/projects/portfolio-rag.jpg",
+    imageAlt: "AI Engineer Portfolio and RAG Assistant UI showing React, FastAPI, Python, Gemini RAG stack and vector retrieval",
+    previewLabel: "FASTAPI · GEMINI RAG",
     alignment: "right",
   },
   {
@@ -52,11 +58,14 @@ const projects = [
     ],
     github: "https://github.com/MNikhil4354",
     visual: "road",
+    image: "/projects/road-crack.jpg",
+    imageAlt: "Road Crack Detection YOLO computer vision output with green bounding boxes and confidence scores",
+    previewLabel: "YOLO · COMPUTER VISION",
     alignment: "left",
   },
 ];
 
-function ProjectVisual({ type, number }) {
+function ProjectVisual({ type, number, image, imageAlt, previewLabel }) {
   return (
     <div className={`project-visual project-visual-${type}`}>
       <div className="project-visual-glow" />
@@ -68,72 +77,18 @@ function ProjectVisual({ type, number }) {
             <span />
             <span />
           </div>
-          <span>PROJECT_{number}</span>
+          <span>PROJECT_{number} · {previewLabel}</span>
         </div>
 
-        {type === "stroke" && (
-          <div className="stroke-preview">
-            <div className="preview-label">STROKE RISK ANALYSIS</div>
-            <div className="stroke-score">
-              <span>MODEL ROC-AUC</span>
-              <strong>0.83</strong>
-            </div>
-            <div className="preview-bars">
-              <span style={{ height: "45%" }} />
-              <span style={{ height: "72%" }} />
-              <span style={{ height: "55%" }} />
-              <span style={{ height: "90%" }} />
-              <span style={{ height: "65%" }} />
-              <span style={{ height: "82%" }} />
-            </div>
-            <div className="preview-caption">
-              MACHINE LEARNING · PREDICTIVE ANALYTICS
-            </div>
-          </div>
-        )}
-
-        {type === "portfolio" && (
-          <div className="portfolio-preview">
-            <div className="portfolio-preview-heading">
-              <span>MY PORTFOLIO</span>
-              <span>AI ENGINEER</span>
-            </div>
-            <div className="portfolio-preview-title">
-              Building with
-              <strong>Artificial Intelligence.</strong>
-            </div>
-            <div className="portfolio-preview-lines">
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className="portfolio-preview-tags">
-              <span>REACT</span>
-              <span>FASTAPI</span>
-              <span>RAG</span>
-            </div>
-          </div>
-        )}
-
-        {type === "road" && (
-          <div className="road-preview">
-            <div className="road-preview-image">
-              <div className="road-surface" />
-              <div className="crack-line crack-one" />
-              <div className="crack-line crack-two" />
-              <div className="detection-box">
-                <span>CRACK DETECTED</span>
-              </div>
-            </div>
-            <div className="road-preview-caption">
-              <span>YOLO DETECTION</span>
-              <span>COMPUTER VISION</span>
-            </div>
-          </div>
-        )}
+        <div className="project-preview-media">
+          <img
+            src={image}
+            alt={imageAlt}
+            className="project-preview-image"
+            loading="lazy"
+          />
+        </div>
       </div>
-
-      <span className="project-visual-number">{number}</span>
     </div>
   );
 }
@@ -162,7 +117,7 @@ function Projects() {
         <div className="project-showcase-list">
           {projects.map((project, index) => (
             <motion.article
-              className={`project-showcase project-showcase-${project.alignment}`}
+              className={`project-showcase project-showcase-${project.alignment} project-showcase-${project.visual}`}
               key={project.number}
               initial={{ opacity: 0, y: 35 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -172,6 +127,9 @@ function Projects() {
               <ProjectVisual
                 type={project.visual}
                 number={project.number}
+                image={project.image}
+                imageAlt={project.imageAlt}
+                previewLabel={project.previewLabel}
               />
 
               <div className="project-showcase-details">

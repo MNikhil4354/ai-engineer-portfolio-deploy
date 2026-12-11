@@ -55,7 +55,7 @@ function Contact() {
         subject: "",
         message: "",
       });
-    } catch (error) {
+    } catch {
       setStatus("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
@@ -181,7 +181,7 @@ function Contact() {
             </a>
 
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/sai-nikhil-43811537a/"
               target="_blank"
               rel="noreferrer"
             >

@@ -113,8 +113,20 @@ function About() {
             <div className="education-entry">
               <h4>Data Science Intern</h4>
               <p>360DigiTMG</p>
+              <span>Hyderabad, India</span>
               <span>August 2025 – February 2026</span>
-              <span>Data Science and Machine Learning</span>
+            </div>
+
+            <div className="education-divider"></div>
+
+            <div className="education-entry">
+              <h4>Core Focus &amp; Deliverables</h4>
+              <p>Machine Learning, EDA &amp; Computer Vision</p>
+              <span>Feature engineering, Python &amp; Scikit-learn pipelines</span>
+              <span>YOLO-based road crack detection</span>
+              <a href="#experience" className="about-card-link">
+                View full timeline →
+              </a>
             </div>
           </motion.div>
 
