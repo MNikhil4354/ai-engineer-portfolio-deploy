@@ -8,12 +8,15 @@ import Experience from "./components/Experience";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Chatbot from "./components/Chatbot";
+import Intro from "./components/Intro";
 
 import "./App.css";
 
 function App() {
   return (
     <>
+      <Intro />
+
       <Navbar />
 
       <main>
