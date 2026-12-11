@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ai-engineer-portfolio-deploy.vercel.app/sitemap.xml
+Sitemap: https://manjula-sai-nikhil.vercel.app/sitemap.xml

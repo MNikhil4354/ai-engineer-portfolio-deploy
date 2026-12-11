@@ -4,11 +4,11 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
   <url>
-    <loc>https://ai-engineer-portfolio-deploy.vercel.app/</loc>
+    <loc>https://manjula-sai-nikhil.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://ai-engineer-portfolio-deploy.vercel.app/sai-nikhil-profile.jpeg</image:loc>
+      <image:loc>https://manjula-sai-nikhil.vercel.app/sai-nikhil-profile.jpeg</image:loc>
     </image:image>
   </url>
 </urlset>
