@@ -36,8 +36,8 @@ const projects = [
     ],
     github: "https://github.com/MNikhil4354/Stroke-risk-prediction-",
     visual: "stroke",
-    image: "/projects/stroke-risk.jpg",
-    imageAlt: "Stroke Risk Prediction clinical ML dashboard showing 18.4% risk gauge, 0.83 ROC-AUC curve, and SHAP feature importance",
+    image: "/projects/stroke-risk.webp",
+    imageAlt: "Stroke risk factors infographic with a central brain illustration and nine risk factors",
     previewLabel: "CLINICAL ML · ROC-AUC 0.83",
     alignment: "right",
   },
@@ -57,8 +57,8 @@ const projects = [
     ],
     github: "https://github.com/MNikhil4354",
     visual: "portfolio",
-    image: "/projects/portfolio-rag.jpg",
-    imageAlt: "AI Engineer Portfolio and RAG Assistant UI showing React, FastAPI, Python, Gemini RAG stack and vector retrieval",
+    image: "/projects/portfolio-contact.jpg",
+    imageAlt: "AI Engineer Portfolio Contact section with the Just Say Hi heading, message form, and GitHub and LinkedIn links",
     previewLabel: "FASTAPI · GEMINI RAG",
     alignment: "left",
   },
@@ -84,6 +84,8 @@ const projects = [
 ];
 
 function ProjectVisual({ type, number, image, imageAlt, previewLabel }) {
+  const aspectRatios = { sentraops: "2048 / 1116", stroke: "1024 / 1009", portfolio: "825 / 1081" };
+  const aspectRatio = aspectRatios[type];
   return (
     <div className={`project-visual project-visual-${type}`}>
       <div className="project-visual-glow" />
@@ -100,13 +102,13 @@ function ProjectVisual({ type, number, image, imageAlt, previewLabel }) {
 
         <div
           className="project-preview-media"
-          style={type === "sentraops" ? { aspectRatio: "2048 / 1116" } : undefined}
+          style={aspectRatio ? { aspectRatio } : undefined}
         >
           <img
             src={image}
             alt={imageAlt}
             className="project-preview-image"
-            style={type === "sentraops" ? { objectFit: "contain", transform: "none" } : undefined}
+            style={aspectRatio ? { objectFit: "contain", transform: "none" } : undefined}
             loading="lazy"
           />
         </div>
