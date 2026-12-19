@@ -84,7 +84,7 @@ const projects = [
 ];
 
 function ProjectVisual({ type, number, image, imageAlt, previewLabel }) {
-  const aspectRatios = { sentraops: "2048 / 1116", stroke: "1024 / 1009", portfolio: "825 / 1081" };
+  const aspectRatios = { sentraops: "2048 / 1116", stroke: "1024 / 1009", portfolio: "16 / 9" };
   const aspectRatio = aspectRatios[type];
   return (
     <div className={`project-visual project-visual-${type}`}>
