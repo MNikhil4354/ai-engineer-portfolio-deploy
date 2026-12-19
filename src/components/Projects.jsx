@@ -16,6 +16,8 @@ const projects = [
     github: "https://github.com/MNikhil4354/SentraOps",
     demo: "https://sentraops-demo.bravebay-a8a3e0cc.centralindia.azurecontainerapps.io/",
     visual: "sentraops",
+    image: "/projects/sentraops.webp",
+    imageAlt: "SentraOps operations overview showing historical Olist revenue, monthly orders, average order value, and regional delivery performance",
     previewLabel: "AGENTIC AI · MCP",
     alignment: "left",
   },
@@ -81,36 +83,6 @@ const projects = [
   },
 ];
 
-function SentraOpsPreview() {
-  const tile = {
-    padding: "10px 12px",
-    border: "1px solid rgba(56, 189, 248, 0.25)",
-    background: "rgba(56, 189, 248, 0.07)",
-    borderRadius: 8,
-    textAlign: "center",
-    fontSize: 12,
-    fontWeight: 600,
-    color: "#e2e8f0",
-  };
-
-  return (
-    <div style={{ padding: "clamp(12px, 3vw, 24px)", display: "grid", gap: 8, background: "#0a1018" }}>
-      <div style={{ color: "#38bdf8", fontWeight: 700, fontSize: 16 }}>SentraOps</div>
-      <div style={{ color: "#94a3b8", fontSize: 12 }}>Investigation workflow</div>
-      <div style={tile}>React dashboard · FastAPI</div>
-      <div aria-hidden="true" style={{ textAlign: "center", color: "#38bdf8" }}>↓</div>
-      <div style={tile}>LangGraph · Gemini reasoning</div>
-      <div aria-hidden="true" style={{ textAlign: "center", color: "#38bdf8" }}>↓</div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
-        <div style={tile}>Intel MCP</div>
-        <div style={tile}>Hybrid RAG</div>
-      </div>
-      <div aria-hidden="true" style={{ textAlign: "center", color: "#38bdf8" }}>↓</div>
-      <div style={{ ...tile, color: "#7dd3fc" }}>PostgreSQL + pgvector</div>
-    </div>
-  );
-}
-
 function ProjectVisual({ type, number, image, imageAlt, previewLabel }) {
   return (
     <div className={`project-visual project-visual-${type}`}>
@@ -126,18 +98,18 @@ function ProjectVisual({ type, number, image, imageAlt, previewLabel }) {
           <span>PROJECT_{number} · {previewLabel}</span>
         </div>
 
-        {type === "sentraops" ? (
-          <SentraOpsPreview />
-        ) : (
-          <div className="project-preview-media">
-            <img
-              src={image}
-              alt={imageAlt}
-              className="project-preview-image"
-              loading="lazy"
-            />
-          </div>
-        )}
+        <div
+          className="project-preview-media"
+          style={type === "sentraops" ? { aspectRatio: "2048 / 1116" } : undefined}
+        >
+          <img
+            src={image}
+            alt={imageAlt}
+            className="project-preview-image"
+            style={type === "sentraops" ? { objectFit: "contain", transform: "none" } : undefined}
+            loading="lazy"
+          />
+        </div>
       </div>
     </div>
   );
