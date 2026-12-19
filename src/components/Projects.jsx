@@ -5,6 +5,22 @@ import { ArrowUpRight } from "lucide-react";
 const projects = [
   {
     number: "01",
+    title: "SentraOps",
+    category: "Agentic AI · Enterprise Intelligence",
+    description:
+      "An enterprise operations intelligence prototype built on historical Olist e-commerce data. LangGraph coordinates evidence gathering through MCP, hybrid RAG and statistical analysis to generate grounded investigations. The platform also includes predictive delivery risk, anomaly detection and approval-gated operations. The public demo is read-only for operational actions.",
+    technologies: [
+      "Python", "FastAPI", "React", "LangGraph", "LangChain", "MCP",
+      "Gemini", "PostgreSQL + pgvector", "Scikit-learn", "Docker", "Azure", "GitHub Actions",
+    ],
+    github: "https://github.com/MNikhil4354/SentraOps",
+    demo: "https://sentraops-demo.bravebay-a8a3e0cc.centralindia.azurecontainerapps.io/",
+    visual: "sentraops",
+    previewLabel: "AGENTIC AI · MCP",
+    alignment: "left",
+  },
+  {
+    number: "02",
     title: "Stroke Risk Prediction",
     category: "Machine Learning",
     description:
@@ -21,10 +37,10 @@ const projects = [
     image: "/projects/stroke-risk.jpg",
     imageAlt: "Stroke Risk Prediction clinical ML dashboard showing 18.4% risk gauge, 0.83 ROC-AUC curve, and SHAP feature importance",
     previewLabel: "CLINICAL ML · ROC-AUC 0.83",
-    alignment: "left",
+    alignment: "right",
   },
   {
-    number: "02",
+    number: "03",
     title: "AI Engineer Portfolio",
     category: "AI & Full Stack Development",
     description:
@@ -42,10 +58,10 @@ const projects = [
     image: "/projects/portfolio-rag.jpg",
     imageAlt: "AI Engineer Portfolio and RAG Assistant UI showing React, FastAPI, Python, Gemini RAG stack and vector retrieval",
     previewLabel: "FASTAPI · GEMINI RAG",
-    alignment: "right",
+    alignment: "left",
   },
   {
-    number: "03",
+    number: "04",
     title: "Road Crack Detection",
     category: "Computer Vision",
     description:
@@ -61,9 +77,39 @@ const projects = [
     image: "/projects/road-crack.jpg",
     imageAlt: "Road Crack Detection YOLO computer vision output with green bounding boxes and confidence scores",
     previewLabel: "YOLO · COMPUTER VISION",
-    alignment: "left",
+    alignment: "right",
   },
 ];
+
+function SentraOpsPreview() {
+  const tile = {
+    padding: "10px 12px",
+    border: "1px solid rgba(56, 189, 248, 0.25)",
+    background: "rgba(56, 189, 248, 0.07)",
+    borderRadius: 8,
+    textAlign: "center",
+    fontSize: 12,
+    fontWeight: 600,
+    color: "#e2e8f0",
+  };
+
+  return (
+    <div style={{ padding: "clamp(12px, 3vw, 24px)", display: "grid", gap: 8, background: "#0a1018" }}>
+      <div style={{ color: "#38bdf8", fontWeight: 700, fontSize: 16 }}>SentraOps</div>
+      <div style={{ color: "#94a3b8", fontSize: 12 }}>Investigation workflow</div>
+      <div style={tile}>React dashboard · FastAPI</div>
+      <div aria-hidden="true" style={{ textAlign: "center", color: "#38bdf8" }}>↓</div>
+      <div style={tile}>LangGraph · Gemini reasoning</div>
+      <div aria-hidden="true" style={{ textAlign: "center", color: "#38bdf8" }}>↓</div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
+        <div style={tile}>Intel MCP</div>
+        <div style={tile}>Hybrid RAG</div>
+      </div>
+      <div aria-hidden="true" style={{ textAlign: "center", color: "#38bdf8" }}>↓</div>
+      <div style={{ ...tile, color: "#7dd3fc" }}>PostgreSQL + pgvector</div>
+    </div>
+  );
+}
 
 function ProjectVisual({ type, number, image, imageAlt, previewLabel }) {
   return (
@@ -80,14 +126,18 @@ function ProjectVisual({ type, number, image, imageAlt, previewLabel }) {
           <span>PROJECT_{number} · {previewLabel}</span>
         </div>
 
-        <div className="project-preview-media">
-          <img
-            src={image}
-            alt={imageAlt}
-            className="project-preview-image"
-            loading="lazy"
-          />
-        </div>
+        {type === "sentraops" ? (
+          <SentraOpsPreview />
+        ) : (
+          <div className="project-preview-media">
+            <img
+              src={image}
+              alt={imageAlt}
+              className="project-preview-image"
+              loading="lazy"
+            />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -134,7 +184,7 @@ function Projects() {
 
               <div className="project-showcase-details">
                 <div className="project-showcase-meta">
-                  <span>{project.number} / 03</span>
+                  <span>{project.number} / {String(projects.length).padStart(2, "0")}</span>
                   <span>{project.category}</span>
                 </div>
 
@@ -150,16 +200,28 @@ function Projects() {
                   ))}
                 </div>
 
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project-showcase-link"
-                >
-                  <span>Explore Project</span>
-                  
-                  <ArrowUpRight size={18} />
-                </a>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-showcase-link"
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRight size={18} />
+                    </a>
+                  )}
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-showcase-link"
+                  >
+                    <span>{project.demo ? "GitHub" : "Explore Project"}</span>
+                    <ArrowUpRight size={18} />
+                  </a>
+                </div>
               </div>
             </motion.article>
           ))}
